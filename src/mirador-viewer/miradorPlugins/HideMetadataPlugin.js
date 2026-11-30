@@ -160,6 +160,12 @@ const COLLECTION_RULES = {
     hideLabels: ['description'],
   },
   
+  /* Éducation -- Collection Jeanne et Maurice Villeneuve */
+  
+  '98500db1-b05c-4013-b443-c8a260850640': {
+    hideLabels: ['description'],
+  },
+  
   /* Images d'aménagement (/diame) */
   
   '463625e1-602d-4844-a94f-5df83c681054': {
