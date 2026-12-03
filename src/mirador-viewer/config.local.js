@@ -1,4 +1,6 @@
 import Mirador from 'mirador/dist/es/src/index';
+import { updateViewport } from 'mirador/dist/es/src/state/actions';
+import { getCurrentCanvas } from 'mirador/dist/es/src/state/selectors';
 
 // You can modify this default Mirador configuration file. However,
 // you should consider creating a copy of this file named
@@ -478,6 +480,38 @@ fetch(manifest)
       }
     }).observe(document.body, { childList: true, subtree: true });
   }
+
+  // Sélection d'une zone de l'image (plugin imagecropper, non modifié) : la zone de départ est calculée
+  // sur l'image entière ; si l'image est agrandie, elle peut tomber hors de l'écran et rester bloquée.
+  // À chaque activation : on affiche l'image entière, puis on demande au plugin de recalculer sa zone.
+  const ANIMATION_OSD_MS = 1300; // durée du zoom animé d'OpenSeadragon (1,2 s) + marge
+  const selectionActive = {};
+  window.miradorInstance.store.subscribe(() => {
+    const store = window.miradorInstance.store;
+    const state = store.getState();
+    Object.keys(state.windows || {}).forEach(windowId => {
+      const active = !!state.windows[windowId]?.imageCropper?.active;
+      const etaitActive = !!selectionActive[windowId];
+      selectionActive[windowId] = active;
+      if (!active || etaitActive) return;
+
+      const canvas = getCurrentCanvas(state, { windowId });
+      const conteneur = document.getElementById(windowId)?.querySelector('.mirador-osd-container');
+      if (!canvas || !conteneur || !conteneur.clientWidth || !conteneur.clientHeight) return;
+      const largeur = canvas.getWidth();
+      const hauteur = canvas.getHeight();
+      // Zoom qui fait tenir l'image entière dans la visionneuse
+      const zoom = Math.min(1 / largeur, conteneur.clientHeight / (hauteur * conteneur.clientWidth));
+      setTimeout(() => {
+        store.dispatch(updateViewport(windowId, { x: Math.round(largeur / 2), y: Math.round(hauteur / 2), zoom }));
+        setTimeout(() => store.dispatch({
+          type: 'mirador-imagecropper/SET_CROPPING_REGION',
+          windowId,
+          region: { x: 0, y: 0, w: 0, h: 0 }, // zone vide : le plugin la recalcule sur l'image affichée
+        }), ANIMATION_OSD_MS);
+      });
+    });
+  });
 
   // NIMA 2026-05-21 ajout de numéro de page dans l'URL pour Single view et Book view
   let lastPageParam = null;
