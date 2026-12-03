@@ -14,15 +14,19 @@
 
     /* 1. Full screen / Plein écran */
     .mirador-window-top-bar button[aria-label="Full screen"],
-    .mirador-window-top-bar button[aria-label="Plein écran"] { order: 1 !important; }
+    .mirador-window-top-bar button[aria-label="Exit full screen"],
+    .mirador-window-top-bar button[aria-label="Plein écran"],
+    .mirador-window-top-bar button[aria-label="Quitter le plein écran"] { order: 1 !important; }
 
     /* 2. Window views & thumbnail display / Autres options et outils */
     .mirador-window-top-bar button[aria-label="Window views & thumbnail display"],
     .mirador-window-top-bar button[aria-label="Options de fenêtre"] { order: 2 !important; }
 
-    /* 3. Crop */
+    /* 3. Crop (le libellé change quand la sélection est active) */
     .mirador-window-top-bar button[aria-label="Activate selection of an image region"],
-    .mirador-window-top-bar button[aria-label="Activer la sélection d'une zone de l'image"] { order: 3 !important; }
+    .mirador-window-top-bar button[aria-label="Deactivate selection of an image region"],
+    .mirador-window-top-bar button[aria-label="Activer la sélection d'une zone de l'image"],
+    .mirador-window-top-bar button[aria-label="Désactiver la sélection d'une zone de l'image"] { order: 3 !important; }
 
     /* 4. Window options / Options de fenêtre */
     .mirador-window-top-bar button[aria-label="Window options"],
