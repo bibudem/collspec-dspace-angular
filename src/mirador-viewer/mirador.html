@@ -234,6 +234,18 @@
       border-right: 1px solid #E7EBEE !important;
     }
 
+    /* Mobile : le panneau (300 px, min. 235 px imposé par Mirador) dépassait la fenêtre
+       et cachait la languette de fermeture. Largeur limitée pour garder visibles
+       la colonne d'icônes, la languette et un peu d'image. */
+    @media (max-width: 599px) {
+      .mirador-companion-window-left,
+      .mirador-companion-window-left > div {
+        width: min(300px, calc(100vw - 130px)) !important;
+        min-width: 0 !important;
+        max-width: calc(100vw - 130px) !important;
+      }
+    }
+
     /* -------------------------------------------------------
        En-tête "About this item"
     ------------------------------------------------------- */
