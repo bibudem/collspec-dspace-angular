@@ -450,6 +450,34 @@ fetch(manifest)
     };
   }
 
+  // Grand écran : options de superposition de texte (OCR) ouvertes par défaut, comme les outils d'image.
+  // Le plugin n'a pas de réglage pour ça : on ouvre une seule fois chaque bouton qui apparaît
+  // (si l'usager le referme, il reste fermé).
+  if (notMobile) {
+    const libellesOuvrir = [
+      'Développer les options de superposition de texte',
+      'Expand text overlay options',
+    ];
+    const selecteur = libellesOuvrir.map(l => `button[aria-label="${l}"]`).join(',');
+    const dejaOuverts = new WeakSet();
+    let enAttente = false;
+    const ouvrirOptionsTexte = () => {
+      enAttente = false;
+      document.querySelectorAll(selecteur).forEach(bouton => {
+        if (!dejaOuverts.has(bouton)) {
+          dejaOuverts.add(bouton);
+          bouton.click();
+        }
+      });
+    };
+    new MutationObserver(() => {
+      if (!enAttente) {
+        enAttente = true;
+        requestAnimationFrame(ouvrirOptionsTexte);
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   // NIMA 2026-05-21 ajout de numéro de page dans l'URL pour Single view et Book view
   let lastPageParam = null;
 
