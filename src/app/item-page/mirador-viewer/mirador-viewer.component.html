@@ -2,7 +2,9 @@
 @if (!isViewerAvailable) {
   <p id="viewer-message">{{viewerMessage}}</p>
 }
+<!-- iframe créée seulement quand l'URL existe (navigateur) : une URL vide fait planter le rendu serveur (NG0904) -->
 @if (isViewerAvailable) {
-  <iframe title="Mirador Viewer" allowtransparency="true" [src]="iframeViewerUrl | async" id="mirador-viewer"></iframe>
+  @if (iframeViewerUrl | async; as url) {
+    <iframe title="Mirador Viewer" allowtransparency="true" [src]="url" id="mirador-viewer"></iframe>
+  }
 }
-
