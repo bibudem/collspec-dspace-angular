@@ -46,6 +46,7 @@ import { provideSubmissionState } from './submission/provide-submission-state';
 import { SUGGESTION_MODULE_PATH } from './suggestions-page/suggestions-page-routing-paths';
 import {i18nBreadcrumbResolver} from "./core/breadcrumbs/i18n-breadcrumb.resolver";
 import { DiameLandingComponent } from '../themes/diame/app/diame-landing/diame-landing.component';
+import { ArchivesLandingComponent } from '../themes/archives/app/archives-landing/archives-landing.component';
 
 export const APP_ROUTES: Route[] = [
   { path: INTERNAL_SERVER_ERROR, component: ThemedPageInternalServerErrorComponent },
@@ -305,6 +306,13 @@ export const APP_ROUTES: Route[] = [
 		component: DiameLandingComponent,
 		data: {
 	    title: 'info.diame.title'
+		}
+      },
+	  {
+		path: 'archives',
+		component: ArchivesLandingComponent,
+		data: {
+	    title: 'info.archives.title'
 		}
       },
       { path: '**', pathMatch: 'full', component: ThemedPageNotFoundComponent },

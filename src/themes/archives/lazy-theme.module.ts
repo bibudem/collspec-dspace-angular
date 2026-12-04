@@ -22,17 +22,20 @@ import { ItemPageComponent } from './app/item-page/simple/item-page.component';
 import { RootComponent } from './app/root/root.component';
 import { BrowseByComponent } from './app/shared/browse-by/browse-by.component';
 import { SearchResultsComponent } from './app/shared/search/search-results/search-results.component';
-// collspec modules
+import { ArchivesLandingComponent } from './app/archives-landing/archives-landing.component';
+
 
 
 const DECLARATIONS = [
   RootComponent,
+  CollectionPageComponent,
   ItemPageComponent,
   EditItemTemplatePageComponent,
   SearchResultsComponent,
   DsoEditMetadataComponent,
   BrowseByComponent,
   SearchResultsSkeletonComponent,
+  ArchivesLandingComponent,
 ];
 
 @NgModule({
