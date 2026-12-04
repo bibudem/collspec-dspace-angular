@@ -369,6 +369,28 @@ themes:
           href: assets/diame/images/favicons/manifest.webmanifest
           
   - name: archives
+    regex: '^/archives$'
+    headTags:
+      - tagName: link
+        attributes:
+          rel: icon
+          href: assets/archives/images/favicons/favicon.ico
+          sizes: any
+      - tagName: link
+        attributes:
+          rel: icon
+          href: assets/archives/images/favicons/favicon.svg
+          type: image/svg+xml
+      - tagName: link
+        attributes:
+          rel: apple-touch-icon
+          href: assets/archives/images/favicons/apple-touch-icon.png
+      - tagName: link
+        attributes:
+          rel: manifest
+          href: assets/archives/images/favicons/manifest.webmanifest
+  
+  - name: archives
     uuid: 7a0a8a46-dc90-446a-9a3f-fa6ffd8bdc3a
     headTags:
       - tagName: link

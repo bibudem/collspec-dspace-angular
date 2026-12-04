@@ -50,7 +50,6 @@ import { Item } from 'src/app/core/shared/item.model';
 import { hasValue } from 'src/app/shared/empty.util';
 
 const DEFAULT_COLLECTION_UUID = '463625e1-602d-4844-a94f-5df83c681054';
-const DEFAULT_COLLECTION_NAME = 'Collection Images d’aménagement';
 
 @Component({
   selector: 'ds-themed-header',
@@ -82,8 +81,8 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
   public isMobileRessourcesOpen = false;
   public isMobileIiifOpen = false;
 
-  public collectionName$ = new BehaviorSubject<string>(DEFAULT_COLLECTION_NAME);
-  public collectionUuid$ = new BehaviorSubject<string>(DEFAULT_COLLECTION_UUID);
+  public collectionName$ = new BehaviorSubject<string>('');
+  public collectionUuid$ = new BehaviorSubject<string>('');
 
   public collectionLink$: Observable<string[]>;
 
@@ -225,8 +224,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
   }
 
   private resetCollection(): void {
-    this.collectionName$.next(DEFAULT_COLLECTION_NAME);
-    this.collectionUuid$.next(DEFAULT_COLLECTION_UUID);
+    this.loadCollection(DEFAULT_COLLECTION_UUID);
   }
 
   public toggleMobileBrowse(): void {
