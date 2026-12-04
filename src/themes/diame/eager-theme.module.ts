@@ -3,8 +3,6 @@ import { NgModule } from '@angular/core';
 
 import { RootModule } from '../../app/root.module';
 import { FooterComponent } from './app/footer/footer.component';
-import { HomeNewsComponent } from './app/home-page/home-news/home-news.component';
-import { TopLevelCommunityListComponent } from './app/home-page/top-level-community-list/top-level-community-list.component';
 import { UntypedItemComponent } from './app/item-page/simple/item-types/untyped-item/untyped-item.component';
 import {NavbarComponent} from "./app/navbar/navbar.component";
 import {HeaderComponent} from "./app/header/header.component";
@@ -19,12 +17,10 @@ import { LogoutPageComponent } from './app/logout-page/logout-page.component';
 const ENTRY_COMPONENTS = [
 
   UntypedItemComponent,
-  TopLevelCommunityListComponent,
 ];
 
 const DECLARATIONS = [
   ...ENTRY_COMPONENTS,
-  HomeNewsComponent,
   FooterComponent,
   NavbarComponent,
   HeaderComponent,
