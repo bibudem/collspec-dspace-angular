@@ -1,6 +1,13 @@
 import Mirador from 'mirador/dist/es/src/index';
-import { updateViewport } from 'mirador/dist/es/src/state/actions';
 import { getCurrentCanvas } from 'mirador/dist/es/src/state/selectors';
+import OpenSeadragon from 'openseadragon';
+
+// Garde une référence à chaque visionneuse OpenSeadragon sur son élément (utilisé par la sélection d'une zone)
+const ajouterImageOsd = OpenSeadragon.Viewer.prototype.addTiledImage;
+OpenSeadragon.Viewer.prototype.addTiledImage = function (...args) {
+  this.element.visionneuseOsd = this;
+  return ajouterImageOsd.apply(this, args);
+};
 
 // You can modify this default Mirador configuration file. However,
 // you should consider creating a copy of this file named
@@ -483,8 +490,10 @@ fetch(manifest)
 
   // Sélection d'une zone de l'image (plugin imagecropper, non modifié) : la zone de départ est calculée
   // sur l'image entière ; si l'image est agrandie, elle peut tomber hors de l'écran et rester bloquée.
-  // À chaque activation : on affiche l'image entière, puis on demande au plugin de recalculer sa zone.
-  const ANIMATION_OSD_MS = 1300; // durée du zoom animé d'OpenSeadragon (1,2 s) + marge
+  // À chaque activation, le zoom est conservé et la zone est placée comme celle du plugin
+  // (moitié de la taille, centrée), mais sur la partie de l'image visible à l'écran.
+  // Les bords sont calculés avec la visionneuse, exactement comme le plugin : sinon il refuse
+  // ensuite de déplacer ou redimensionner la zone (elle « revient »).
   const selectionActive = {};
   window.miradorInstance.store.subscribe(() => {
     const store = window.miradorInstance.store;
@@ -496,20 +505,26 @@ fetch(manifest)
       if (!active || etaitActive) return;
 
       const canvas = getCurrentCanvas(state, { windowId });
-      const conteneur = document.getElementById(windowId)?.querySelector('.mirador-osd-container');
-      if (!canvas || !conteneur || !conteneur.clientWidth || !conteneur.clientHeight) return;
-      const largeur = canvas.getWidth();
-      const hauteur = canvas.getHeight();
-      // Zoom qui fait tenir l'image entière dans la visionneuse
-      const zoom = Math.min(1 / largeur, conteneur.clientHeight / (hauteur * conteneur.clientWidth));
-      setTimeout(() => {
-        store.dispatch(updateViewport(windowId, { x: Math.round(largeur / 2), y: Math.round(hauteur / 2), zoom }));
-        setTimeout(() => store.dispatch({
-          type: 'mirador-imagecropper/SET_CROPPING_REGION',
-          windowId,
-          region: { x: 0, y: 0, w: 0, h: 0 }, // zone vide : le plugin la recalcule sur l'image affichée
-        }), ANIMATION_OSD_MS);
-      });
+      const visionneuse = document.getElementById(`${windowId}-osd`)?.visionneuseOsd;
+      const image = visionneuse?.world.getItemAt(0);
+      if (!canvas || !image) return;
+      const L = visionneuse.element.clientWidth;
+      const H = visionneuse.element.clientHeight;
+      const hautGauche = image.imageToViewerElementCoordinates(new OpenSeadragon.Point(0, 0));
+      const basDroite = image.imageToViewerElementCoordinates(new OpenSeadragon.Point(canvas.getWidth(), canvas.getHeight()));
+      // Bords de l'image en coordonnées écran, limités à la visionneuse
+      const gauche = Math.max(0, Math.ceil(hautGauche.x));
+      const haut = Math.max(0, Math.ceil(hautGauche.y));
+      const droite = Math.min(L, Math.floor(basDroite.x));
+      const bas = Math.min(H, Math.floor(basDroite.y));
+      const l = droite - gauche;
+      const h = bas - haut;
+      if (l < 100 || h < 100) return; // image presque hors écran : zone par défaut du plugin
+      setTimeout(() => store.dispatch({
+        type: 'mirador-imagecropper/SET_CROPPING_REGION',
+        windowId,
+        region: { x: Math.ceil(gauche + l / 4), y: Math.ceil(haut + h / 4), w: Math.floor(l / 2), h: Math.floor(h / 2) },
+      }));
     });
   });
 
