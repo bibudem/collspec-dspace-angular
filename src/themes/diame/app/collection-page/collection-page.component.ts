@@ -6,15 +6,12 @@ import {
   inject,
   OnInit,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 
 import { RouterOutlet } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { map } from 'rxjs/operators';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { CollectionPageComponent as BaseComponent } from '../../../../app/collection-page/collection-page.component';
-import { getFirstSucceededRemoteData } from '../../../../app/core/shared/operators';
 import {
   fadeIn,
   fadeInOut,
@@ -64,19 +61,14 @@ export class CollectionPageComponent extends BaseComponent implements OnInit {
   private copyTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly title = inject(Title);
+  private readonly translate = inject(TranslateService);
 
   ngOnInit(): void {
     super.ngOnInit();
 
-    this.collectionRD$
-      .pipe(
-        getFirstSucceededRemoteData(),
-        map((remoteData) => remoteData.payload),
-        takeUntilDestroyed()
-      )
-      .subscribe((collection) => {
-        this.title.setTitle(collection.name);
-      });
+    this.title.setTitle(
+      this.translate.instant('info.diame.title')
+    );
   }
 
   copyHandle(url: string): void {
