@@ -4,6 +4,7 @@ import {
   ChangeDetectorRef,
   Component,
   inject,
+  OnInit,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
@@ -58,19 +59,25 @@ import { VarDirective } from '../../../../app/shared/utils/var.directive';
 /**
  * This component represents a detail page for a single collection
  */
-export class CollectionPageComponent extends BaseComponent {
+export class CollectionPageComponent extends BaseComponent implements OnInit {
   handleCopied = false;
   private copyTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly title = inject(Title);
 
-  private readonly collectionTitle = this.collectionRD$.pipe(
-    getFirstSucceededRemoteData(),
-    map((remoteData) => remoteData.payload),
-    takeUntilDestroyed()
-  ).subscribe((collection) => {
-    this.title.setTitle(collection.name);
-  });
+  ngOnInit(): void {
+    super.ngOnInit();
+
+    this.collectionRD$
+      .pipe(
+        getFirstSucceededRemoteData(),
+        map((remoteData) => remoteData.payload),
+        takeUntilDestroyed()
+      )
+      .subscribe((collection) => {
+        this.title.setTitle(collection.name);
+      });
+  }
 
   copyHandle(url: string): void {
     if (this.copyTimer) {
