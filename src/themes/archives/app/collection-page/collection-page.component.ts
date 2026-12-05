@@ -5,11 +5,15 @@ import {
   Component,
   inject,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Title } from '@angular/platform-browser';
 
 import { RouterOutlet } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
+import { map } from 'rxjs/operators';
 
 import { CollectionPageComponent as BaseComponent } from '../../../../app/collection-page/collection-page.component';
+import { getFirstSucceededRemoteData } from '../../../../app/core/shared/operators';
 import {
   fadeIn,
   fadeInOut,
@@ -25,13 +29,10 @@ import { ObjectCollectionComponent } from '../../../../app/shared/object-collect
 import { VarDirective } from '../../../../app/shared/utils/var.directive';
 
 
-
 @Component({
   selector: 'ds-themed-collection-page',
   templateUrl: './collection-page.component.html',
-  //templateUrl: '../../../../app/collection-page/collection-page.component.html',
   styleUrls: ['./collection-page.component.scss'],
-  //styleUrls: ['../../../../app/collection-page/collection-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [
     fadeIn,
@@ -61,6 +62,15 @@ export class CollectionPageComponent extends BaseComponent {
   handleCopied = false;
   private copyTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly title = inject(Title);
+
+  private readonly collectionTitle = this.collectionRD$.pipe(
+    getFirstSucceededRemoteData(),
+    map((remoteData) => remoteData.payload),
+    takeUntilDestroyed()
+  ).subscribe((collection) => {
+    this.title.setTitle(collection.name);
+  });
 
   copyHandle(url: string): void {
     if (this.copyTimer) {
