@@ -190,7 +190,7 @@
   "browse.startsWith.type_date": "Ou saisir une date (année-mois) puis cliquer sur « Valider »",
   "browse.startsWith.type_date.label": "Ou saisir une date (année-mois) puis cliquer sur le bouton « Valider »",
   "browse.startsWith.type_text": "Ou saisir les premières lettres puis cliquer sur le bouton « Valider »",
-  "browse.search-form.placeholder": "Rechercher dans les collection",
+  "browse.search-form.placeholder": "Rechercher dans les collections ...",
   "browse.metadata.title.breadcrumbs": "Parcourir par titre",
   "browse.metadata.subject.breadcrumbs": "Parcourir par sujet",
   "browse.metadata.author.breadcrumbs": "Parcourir par auteur",
