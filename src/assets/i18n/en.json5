@@ -7408,7 +7408,7 @@
 
   "collspec.accueil.vedette.titre": "Discover our unique pieces",
 
-  "collspec.accueil.vedette.description": "The special collections of the Université de Montréal Libraries feature unique, historic and rare materials that offer many possibilities for research, study and teaching. Browse the various fonds and explore these rich collections through the digitized materials available in this digital space.",
+  "collspec.accueil.vedette.description": "Our special collections are filled with unique, old, and rare items, ready to enrich research and teaching, or even become objects of research themselves!<br>Browsing the different fonds means discovering the past through our rare and ancient books, artifacts, and image collections.From remarkable pieces to recent digitizations, explore our thematic selection of documents and objects from our fonds.",
 
   "collspec.faq.titre": "FAQ – Your Questions, Answered",
 
@@ -7422,7 +7422,7 @@
 
   "collspec.footer.bibliotheque": "Les bibliothèques de l’Université de Montréal",
 
-  "collspec.footer.emergency": "UdeM emergency 514 343‑7771",
+  "collspec.footer.emergency": "Emergency 514 343-7771",
 
   "collspec.footer.contact.titre": "Contact us",
 
@@ -7458,7 +7458,7 @@
 
   "collspec.footer.dspace.copyright": "DSpace software, copyright © 2002-{{year}}",
 
-  "collspec.footer.based_on_dspace": "Application based on <a href='http://www.dspace.org/' target='_blank' class='link-footer'>DSpace</a>, open source software",
+  "collspec.footer.based_on_dspace": "Application based on <a href='http://www.dspace.org/' target='_blank' class='link-footer'>DSpace</a>, open source software.",
 
   "browse.comcol.by.type": "By Type",
 
