@@ -184,6 +184,9 @@
   "browse.comcol.by.datecreated": "Date Created",
   "browse.search-form.placeholder": "Search in collections",
   "browse.metadata.date.bread": "Browse by Date",
+  "browse.metadata.contributor.bread": "Browse by Contributor",
+  "browse.metadata.language.bread": "Browse by Language",
+  "browse.metadata.publisher.bread": "Parcourir par Publisher",
   
   "dso-selector.set-scope.community.button": "Search all Special Collections",
   "menu.section.browse_global": "All Special Collections",
