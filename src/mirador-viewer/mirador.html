@@ -550,6 +550,12 @@
         z-index: 1200;
       }
 
+      /* Panneau latéral au-dessus de la zone image (1200) : sinon sa languette
+         de fermeture, qui déborde sur l'image, ne reçoit plus les clics */
+      .mirador-companion-area-left {
+        z-index: 1201 !important;
+      }
+
       .mirador-osd-container .MuiPaper-elevation4:has(> div > button[aria-label$="les outils"]),
       .mirador-osd-container .MuiPaper-elevation4:has(> div > button[aria-label$="image tools"]) {
         z-index: 1200 !important;

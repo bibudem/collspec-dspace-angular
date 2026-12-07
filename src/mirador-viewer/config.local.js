@@ -74,7 +74,6 @@ window.miradorInstance = null;
 
 (() => {
   if (searchOption) {
-    defaultView = 'book';
     sidbarPanel = 'search';
     multipleItems = true;
     if (!notMobile) {
@@ -132,6 +131,11 @@ if (notMobile) {
 fetch(manifest)
   .then(res => res.json())
   .then(json => {
+    // Vue Livre par défaut seulement si l'item a iiif.hint = paged, sinon Une page
+    // (les deux vues restent proposées dans le menu)
+    const hints = [json.viewingHint, json.sequences?.[0]?.viewingHint, json.behavior].flat().filter(Boolean);
+    defaultView = hints.includes('paged') ? 'book' : 'single';
+
     if (json.sequences && json.structures) {
       const vedetteCanvasIds = new Set();
       json.structures.forEach(range => {
