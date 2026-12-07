@@ -7358,13 +7358,13 @@
 
   "collspec.accueil.vedette.titre": "Découvrez nos pièces uniques",
 
-  "collspec.accueil.vedette.description": "Les collections spéciales des bibliothèques de l’Université de Montréal regorgent de pièces uniques, anciennes ou rares, qui offrent de multiples possibilités pour la recherche, l’étude et l’enseignement. Parcourez les différents fonds et explorez ces riches collections à travers les numérisations disponibles sur cet espace numérique.",
+  "collspec.accueil.vedette.description": "Nos collections spéciales regorgent de pièces uniques, anciennes ou rares, prêtes à enrichir la recherche et l’enseignement, ou même à devenir elles-mêmes des objets de recherche!<br>Parcourir les différents fonds, c’est découvrir le passé à travers nos livres rares et anciens, nos artefacts et nos collections d’images.Entre pièces remarquables et numérisations récentes, explorez notre sélection thématique de documents et objets issus de nos fonds.",
 
   "collspec.faq.titre": "FAQ - Vos Questions, nos Réponses",
 
   "collspec.faq.description": "Trouvez rapidement les informations essentielles pour mieux naviguer sur notre site",
 
-  "collspec.droits.titre": "Droits d'auteur et utilisation",
+  "collspec.droits.titre": "Droit d'auteur et utilisation",
 
   "collspec.droits.description": "Avis sur l'utilisation du contenu des collections d'objets numériques",
 
@@ -7372,7 +7372,7 @@
 
   "collspec.footer.bibliotheque": "Les bibliothèques de l’Université de Montréal",
 
-  "collspec.footer.emergency": "Urgence UdeM 514 343‑7771",
+  "collspec.footer.emergency": "Urgence 514 343-7771",
 
   "collspec.footer.contact.titre": "Nous joindre",
 
@@ -7458,7 +7458,7 @@
 
   "collspec.footer.dspace.copyright": "Logiciel DSpace, copyright © 2002-{{year}}",
 
-  "collspec.footer.based_on_dspace": "Application basée sur <a href='http://www.dspace.org/' target='_blank' class='link-footer'>DSpace</a>, logiciel libre",
+  "collspec.footer.based_on_dspace": "Application basée sur <a href='http://www.dspace.org/' target='_blank' class='link-footer'>DSpace</a>, logiciel open source.",
 
   "browse.comcol.by.type": "Type",
 
@@ -7524,7 +7524,7 @@
 
   "browse.comcol.by.date": "Date",
 
-  "browse.metadata.date.bread": "Parcourir par date",
+  "browse.metadata.date.bread": "Parcourir par Date",
 
   "collspec.menu.fonds-collections": "Nos fonds et collections",
 
