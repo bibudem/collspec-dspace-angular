@@ -175,6 +175,8 @@ fetch(manifest)
           // Ajoute ceci pour surcharger les traductions manquantes
         translations: {
           fr: {
+			// --- Mirador core (panneau Droits) ---
+			attribution: "Mention de droits",
             // mirador-image-tools
             hide: "Masquer les outils",
             show: "Afficher les outils",

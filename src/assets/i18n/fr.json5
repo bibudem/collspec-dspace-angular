@@ -1046,11 +1046,9 @@
 
   "browse.metadata.srsc": "Catégorie de sujet",
 
-  "browse.metadata.author.breadcrumbs": "Parcourir par Auteur",
+  "browse.metadata.author.breadcrumbs": "Parcourir par auteur",
 
-  "browse.metadata.dateissued.breadcrumbs": "Parcourir par Date",
-
-  "browse.metadata.subject.breadcrumbs": "Parcourir par Sujet",
+  "browse.metadata.subject.breadcrumbs": "Parcourir par sujet",
 
   "browse.metadata.srsc.breadcrumbs": "Parcourir par catégorie",
 
@@ -1060,7 +1058,7 @@
 
   "browse.metadata.nsi.tree.description": "Sélectionnez un index à ajouter comme filtre de recherche",
 
-  "browse.metadata.title.breadcrumbs": "Parcourir par Titre",
+  "browse.metadata.title.breadcrumbs": "Parcourir par titre",
 
   "browse.metadata.map": "Parcourir par géolocalisation",
 
@@ -7358,13 +7356,13 @@
 
   "collspec.accueil.vedette.titre": "Découvrez nos pièces uniques",
 
-  "collspec.accueil.vedette.description": "Nos collections spéciales regorgent de pièces uniques, anciennes ou rares, prêtes à enrichir la recherche et l’enseignement, ou même à devenir elles-mêmes des objets de recherche!<br>Parcourir les différents fonds, c’est découvrir le passé à travers nos livres rares et anciens, nos artefacts et nos collections d’images.Entre pièces remarquables et numérisations récentes, explorez notre sélection thématique de documents et objets issus de nos fonds.",
+  "collspec.accueil.vedette.description": "Les collections spéciales des bibliothèques de l’Université de Montréal regorgent de pièces uniques, anciennes ou rares, qui offrent de multiples possibilités pour la recherche, l’étude et l’enseignement. Parcourez les différents fonds et explorez ces riches collections à travers les numérisations disponibles sur cet espace numérique.",
 
   "collspec.faq.titre": "FAQ - Vos Questions, nos Réponses",
 
   "collspec.faq.description": "Trouvez rapidement les informations essentielles pour mieux naviguer sur notre site",
 
-  "collspec.droits.titre": "Droit d'auteur et utilisation",
+  "collspec.droits.titre": "Droits d'auteur et utilisation",
 
   "collspec.droits.description": "Avis sur l'utilisation du contenu des collections d'objets numériques",
 
@@ -7372,7 +7370,7 @@
 
   "collspec.footer.bibliotheque": "Les bibliothèques de l’Université de Montréal",
 
-  "collspec.footer.emergency": "Urgence 514 343-7771",
+  "collspec.footer.emergency": "Urgence UdeM 514 343‑7771",
 
   "collspec.footer.contact.titre": "Nous joindre",
 
@@ -7458,7 +7456,7 @@
 
   "collspec.footer.dspace.copyright": "Logiciel DSpace, copyright © 2002-{{year}}",
 
-  "collspec.footer.based_on_dspace": "Application basée sur <a href='http://www.dspace.org/' target='_blank' class='link-footer'>DSpace</a>, logiciel open source.",
+  "collspec.footer.based_on_dspace": "Application basée sur <a href='http://www.dspace.org/' target='_blank' class='link-footer'>DSpace</a>, logiciel libre",
 
   "browse.comcol.by.type": "Type",
 
@@ -7523,8 +7521,6 @@
   "collspec.accueil.vedette.error": "Aucun contenu en vedette disponible",
 
   "browse.comcol.by.date": "Date",
-
-  "browse.metadata.date.bread": "Parcourir par Date",
 
   "collspec.menu.fonds-collections": "Nos fonds et collections",
 
@@ -7810,17 +7806,13 @@
 
   "info.archives.button": "Explorer la collection",
 
-  "browse.metadata.title.bread": "Parcourir par titre",
+  "browse.metadata.date.breadcrumbs": "Parcourir par date",
 
-  "browse.metadata.subject.bread": "Parcourir par sujet",
+  "browse.metadata.type.breadcrumbs": "Parcourir par type",
 
-  "browse.metadata.author.bread": "Parcourir par auteur",
+  "browse.metadata.contributor.breadcrumbs": "Parcourir par contributeur",
 
-  "browse.metadata.type.bread": "Parcourir par type",
+  "browse.metadata.publisher.breadcrumbs": "Parcourir par éditeur",
 
-  "browse.metadata.contributor.bread": "Parcourir par contributeur",
-
-  "browse.metadata.publisher.bread": "Parcourir par éditeur",
-
-  "browse.metadata.language.bread": "Parcourir par langue",
+  "browse.metadata.language.breadcrumbs": "Parcourir par langue",
 }
