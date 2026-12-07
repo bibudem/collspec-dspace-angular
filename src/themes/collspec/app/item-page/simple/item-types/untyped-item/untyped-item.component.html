@@ -1,6 +1,12 @@
 @if (showBackButton$ | async) {
 <ds-results-back-button [back]="back"></ds-results-back-button>
 }
+<!-- Mobile et tablette : le titre est coupé dans la barre de Mirador, on l'affiche au-dessus -->
+@if (iiifEnabled) {
+  <div class="collspec-title-row d-lg-none">
+    <ds-item-page-title-field [item]="object"></ds-item-page-title-field>
+  </div>
+}
 <div class="d-flex flex-row align-items-center" [class.collspec-handle-bar]="iiifEnabled">
   @if (iiifEnabled && handleUrl) {
     <i class="fas fa-link collspec-handle-icon" aria-hidden="true"></i>
