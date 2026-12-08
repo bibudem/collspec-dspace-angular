@@ -36,6 +36,7 @@ import canvasLinkPlugin from './miradorPlugins/mirador-canvaslink/es';
 // NIMA 2026-05-25 : plugin maison pour gérer l'affichage de différents types d'item selon la communauté.
 import HideMetadataPlugin from './miradorPlugins/HideMetadataPlugin';
 import TileLoaderPlugin from './miradorPlugins/TileLoaderPlugin';
+import rightsDispalyPlugin from './miradorPlugins/RightsDisplayPlugin';
 // import AnnototAdapter from 'mirador-annotations/es/AnnototAdapter';
 // Import your custom component
 //import CustomMiradorDownloadDialog from "./CustomMiradorDownloadDialog";
@@ -105,6 +106,7 @@ const plugins = [
   canvasLinkPlugin,
   downloadDialogPlugin,
   textOverlayPlugin,
+  rightsDispalyPlugin,
   
 ];
 
