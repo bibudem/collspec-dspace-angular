@@ -195,6 +195,8 @@
   "browse.metadata.subject.breadcrumbs": "Parcourir par sujet",
   "browse.metadata.author.breadcrumbs": "Parcourir par auteur",
   "browse.metadata.date.breadcrumbs": "Parcourir par date",
+  "browse.metadata.dateissued.breadcrumbs": "Parcourir par date de publication",
+  "browse.metadata.datecreated.breadcrumbs": "Parcourir par date de création",
   "browse.metadata.type.breadcrumbs": "Parcourir par type",
   "browse.metadata.contributor.breadcrumbs": "Parcourir par contributeur",
   "browse.metadata.publisher.breadcrumbs": "Parcourir par éditeur",

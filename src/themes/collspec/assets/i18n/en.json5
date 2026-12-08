@@ -184,6 +184,8 @@
   "browse.comcol.by.datecreated": "Date Created",
   "browse.search-form.placeholder": "Search in collections",
   "browse.metadata.date.breadcrumbs": "Browse by Date",
+  "browse.metadata.dateissued.breadcrumbs": "Browse by Publication Date",
+  "browse.metadata.datecreated.breadcrumbs": "Browse by Creation Date",
   "browse.metadata.contributor.breadcrumbs": "Browse by Contributor",
   "browse.metadata.language.breadcrumbs": "Browse by Language",
   "browse.metadata.publisher.breadcrumbs": "Parcourir par Publisher",
