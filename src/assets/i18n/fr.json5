@@ -7815,4 +7815,8 @@
   "browse.metadata.publisher.breadcrumbs": "Parcourir par éditeur",
 
   "browse.metadata.language.breadcrumbs": "Parcourir par langue",
+
+  "browse.metadata.dateissued.breadcrumbs": "Parcourir par date de publication",
+
+  "browse.metadata.datecreated.breadcrumbs": "Parcourir par date de création",
 }

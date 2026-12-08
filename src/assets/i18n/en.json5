@@ -1048,7 +1048,7 @@
 
   "browse.metadata.author.breadcrumbs": "Browse by Author",
 
-  "browse.metadata.dateissued.breadcrumbs": "Browse by Date",
+  "browse.metadata.dateissued.breadcrumbs": "Browse by Publication Date",
 
   "browse.metadata.subject.breadcrumbs": "Browse by Subject",
 
@@ -7813,4 +7813,6 @@
   "browse.metadata.language.breadcrumbs": "Browse by Language",
 
   "browse.metadata.publisher.breadcrumbs": "Parcourir par Publisher",
+
+  "browse.metadata.datecreated.breadcrumbs": "Browse by Creation Date",
 }
