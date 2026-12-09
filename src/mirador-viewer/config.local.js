@@ -37,6 +37,7 @@ import canvasLinkPlugin from './miradorPlugins/mirador-canvaslink/es';
 import HideMetadataPlugin from './miradorPlugins/HideMetadataPlugin';
 import TileLoaderPlugin from './miradorPlugins/TileLoaderPlugin';
 import rightsDispalyPlugin from './miradorPlugins/RightsDisplayPlugin';
+import ZoomToSearchHit from './miradorPlugins/ZoomToSearchHit';
 // import AnnototAdapter from 'mirador-annotations/es/AnnototAdapter';
 // Import your custom component
 //import CustomMiradorDownloadDialog from "./CustomMiradorDownloadDialog";
@@ -107,6 +108,7 @@ const plugins = [
   downloadDialogPlugin,
   textOverlayPlugin,
   rightsDispalyPlugin,
+  ZoomToSearchHit,
   
 ];
 
