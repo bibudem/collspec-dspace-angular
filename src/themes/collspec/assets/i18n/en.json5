@@ -287,6 +287,8 @@
   
   "journal.page.uri": "Permalink",
   "journal.page.date": "Publication Date",
+  "journal.page.rights": "Rights",
+  "journal.page.rightsuri": "Licence",
   
   "relationships.JournalIssue.isJournalOfIssue.Journal": "Journals",
   

@@ -303,6 +303,8 @@
   
   "journal.page.uri": "Permalien",
   "journal.page.date": "Date de publication",
+  "journal.page.rights": "Droits",
+  "journal.page.rightsuri": "Licence",
   
   "relationships.JournalIssue.isJournalOfIssue.Journal": "Revues",
   
