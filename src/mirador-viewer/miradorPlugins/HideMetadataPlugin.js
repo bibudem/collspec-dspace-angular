@@ -118,6 +118,12 @@ const COLLECTION_RULES = {
     hideLabels: ['description', 'identifient', 'Couverture', 'Autre(s) Titre(s)'],
   },
   
+  /* Science sociales -- Numéros de revue */
+  
+  'a1af2501-364a-4169-ae61-7f16ad0c9acc': {
+    hideLabels: ['description', 'identifient', 'Couverture', 'Autre(s) Titre(s)'],
+  },
+  
   /* Iconographie -- Estampes et illustrations anciennes -- Collection Bartin */
   
   'd17cb258-74a2-47a5-be4f-e99a951f69fe': {
