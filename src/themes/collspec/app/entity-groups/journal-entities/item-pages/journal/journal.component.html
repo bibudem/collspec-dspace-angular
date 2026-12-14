@@ -65,12 +65,12 @@
       [label]="'item.page.language'">
     </ds-generic-item-page-field>
 
-    <ds-generic-item-page-field
+    <ds-item-page-uri-field
       class="item-page-fields"
       [item]="object"
       [fields]="['dc.identifier.uri']"
       [label]="'journal.page.uri'">
-    </ds-generic-item-page-field>
+    </ds-item-page-uri-field>
 
     <ds-generic-item-page-field
       class="item-page-fields"
@@ -131,16 +131,6 @@
 	  [incrementBy]="1000"
 	  [label]="'item.page.journal-issues' | translate">
 	</ds-related-items>
-	
-    <div class="mt-3">
-      <a
-        class="btn btn-outline-primary"
-        [routerLink]="[itemPageRoute + '/full']"
-        role="button"
-        tabindex="0">
-        {{"item.page.link.full" | translate}}
-      </a>
-    </div>
   </div>
 
   <!-- Related publication entities 
