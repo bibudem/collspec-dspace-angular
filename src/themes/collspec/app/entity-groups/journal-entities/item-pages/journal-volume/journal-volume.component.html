@@ -60,11 +60,13 @@
     <ds-related-items
       [parentItem]="object"
       [relationType]="'isJournalOfVolume'"
+	  [incrementBy]="1000"
       [label]="'item.page.journal' | translate">
     </ds-related-items>
     <ds-related-items
       [parentItem]="object"
       [relationType]="'isIssueOfJournalVolume'"
+	  [incrementBy]="1000"
       [label]="'item.page.journal-issues' | translate">
     </ds-related-items>
     <ds-generic-item-page-field [item]="object"
