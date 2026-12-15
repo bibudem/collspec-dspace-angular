@@ -1,22 +1,24 @@
-import { call, select, takeEvery } from 'redux-saga/effects';
+import { call, delay, select, takeEvery } from 'redux-saga/effects';
 import * as OSDRefModule from 'mirador/dist/es/src/plugins/OSDReferences';
 
 // Mirador 3.x exposes this as a named or default export depending on the build.
 const OSDReferences = OSDRefModule.OSDReferences || OSDRefModule.default;
 
 // ---- Tuning -------------------------------------------------------------
-const DEBUG = false;      // set to true to see logs in the console
+const DEBUG = false;      // set to true to see logs and timings in the console
 const PAD_X = 3;          // horizontal margin, in multiples of the hit width
 const PAD_Y = 6;          // vertical margin, in multiples of the hit height
 const MAX_ZOOM = null;    // e.g. 6 to never zoom in past 6x; null = no limit
-const ANIMATE = true;     // false = jump instantly
+const ANIMATE = true;     // false = jump instantly (snappiest)
 const WAIT_TIMEOUT_MS = 4000;
-const STABLE_TICKS = 3;   // bounds must be unchanged for this many 100 ms checks
+const POLL_MS = 50;       // how often to check whether the pages are ready
+const STABLE_TICKS = 2;   // bounds must be unchanged for this many checks
 // --------------------------------------------------------------------------
 
 const log = (...args) => { if (DEBUG) console.log('[zoom plugin]', ...args); };
 
-const lastSelected = {};
+const lastSelected = {};   // windowId -> last hit id handled
+const lastZoomed = {};     // windowId -> { key, item } of the last zoom
 
 // Handles "canvas#xywh=x,y,w,h" as a string, an object, or an array.
 function parseTarget(on) {
@@ -35,16 +37,25 @@ function parseTarget(on) {
   };
 }
 
-function findSelectedHit(state, windowId) {
+// Cheap: only reads the selected id, no scanning of hit lists.
+function getSelectedId(state, windowId) {
+  const searches = state.searches?.[windowId];
+  if (!searches) return null;
+  for (const search of Object.values(searches)) {
+    const id = search?.selectedContentSearchAnnotationIds?.[0];
+    if (id) return id;
+  }
+  return null;
+}
+
+// Expensive: only called when the selected id actually changed.
+function findHit(state, windowId, selectedId) {
   const searches = state.searches?.[windowId];
   if (!searches) return null;
 
   for (const search of Object.values(searches)) {
-    const selectedId = search?.selectedContentSearchAnnotationIds?.[0];
-    if (!selectedId) continue;
-
     // search.data is keyed by search URL: { [url]: { isFetching, json } }
-    for (const entry of Object.values(search.data || {})) {
+    for (const entry of Object.values(search?.data || {})) {
       const list = entry?.json?.resources || entry?.json?.items || [];
       const hit = list.find((r) => (r['@id'] || r.id) === selectedId);
       if (hit) {
@@ -54,6 +65,15 @@ function findSelectedHit(state, windowId) {
     }
   }
   return null;
+}
+
+function isRightToLeft(state, windowId) {
+  const manifestId = state.windows?.[windowId]?.manifestId;
+  const json = state.manifests?.[manifestId]?.json;
+  const dir = json?.viewingDirection
+    || json?.sequences?.[0]?.viewingDirection
+    || '';
+  return dir === 'right-to-left';
 }
 
 function getViewer(windowId) {
@@ -68,34 +88,82 @@ function getViewer(windowId) {
   }
 }
 
-// Waits until the world item at `index` exists AND its bounds have stopped
-// changing (i.e. the new page's info.json has loaded and Mirador has laid it out).
-function waitForItem(viewer, index, expectedCount, timeout = WAIT_TIMEOUT_MS) {
+// World items sorted by their on-screen position (left to right).
+// OSD's own item order depends on which info.json finished loading first.
+function getItemsByPosition(viewer) {
+  const count = viewer.world ? viewer.world.getItemCount() : 0;
+  const items = [];
+  for (let i = 0; i < count; i += 1) {
+    items.push(viewer.world.getItemAt(i));
+  }
+  return items.sort((a, b) => a.getBounds(true).x - b.getBounds(true).x);
+}
+
+// Returns the item for the page at `pos` in the spread, or null unless the
+// world holds exactly the expected pages (no stale items from the old spread).
+function getItemAtPosition(viewer, pos, expectedCount, rtl) {
+  const items = getItemsByPosition(viewer);
+  if (items.length !== expectedCount) return null;
+  const p = rtl ? items.length - 1 - pos : pos;
+  return items[p] || null;
+}
+
+// Signature of the whole spread layout: changes while pages load / move.
+function layoutKey(viewer) {
+  return getItemsByPosition(viewer)
+    .map((it) => {
+      const b = it.getBounds(true);
+      return `${b.x}|${b.y}|${b.width}|${b.height}`;
+    })
+    .join(';');
+}
+
+// Waits until every page of the spread is in the world and the layout has
+// stopped changing.
+function waitForItem(viewer, pos, expectedCount, rtl, timeout = WAIT_TIMEOUT_MS) {
   return new Promise((resolve) => {
     const start = Date.now();
     let lastKey = null;
     let stableTicks = 0;
 
     const check = () => {
-      const count = viewer.world ? viewer.world.getItemCount() : 0;
-      const item = count > index ? viewer.world.getItemAt(index) : null;
+      const item = getItemAtPosition(viewer, pos, expectedCount, rtl);
 
-      if (item && count >= expectedCount) {
-        const b = item.getBounds(true);
-        const key = `${item.source?.['@id'] || item.source?.id || ''}|${b.x}|${b.y}|${b.width}|${b.height}`;
+      if (item) {
+        const key = layoutKey(viewer);
         stableTicks = key === lastKey ? stableTicks + 1 : 0;
         lastKey = key;
-        if (stableTicks >= STABLE_TICKS && b.width > 0) return resolve(item);
+        if (stableTicks >= STABLE_TICKS && item.getBounds(true).width > 0) {
+          return resolve(item);
+        }
+      } else {
+        lastKey = null;
+        stableTicks = 0;
       }
 
-      if (Date.now() - start > timeout) return resolve(item || null);
-      return setTimeout(check, 100);
+      if (Date.now() - start > timeout) return resolve(null);
+      return setTimeout(check, POLL_MS);
     };
     check();
   });
 }
 
+// Mirador changes the canvas AFTER the hit is selected, so wait until the
+// hit's canvas is actually among the visible canvases.
+function* waitForCanvasVisible(windowId, hit, timeout = WAIT_TIMEOUT_MS) {
+  const start = Date.now();
+  while (true) {
+    const state = yield select();
+    const visible = state.windows?.[windowId]?.visibleCanvases || [];
+    if (visible.includes(hit.canvasId)) return { state, visible };
+    if (lastSelected[windowId] !== hit.id) return null; // newer hit selected
+    if (Date.now() - start > timeout) return null;
+    yield delay(POLL_MS);
+  }
+}
+
 function* zoomToHit(windowId, hit) {
+  const t0 = performance.now();
   log('selected hit', windowId, hit);
 
   const viewer = getViewer(windowId);
@@ -104,22 +172,43 @@ function* zoomToHit(windowId, hit) {
     return;
   }
 
-  // Which page of the visible canvases holds the hit? (matters in book view)
-  const state = yield select();
-  const visible = state.windows?.[windowId]?.visibleCanvases || [];
-  const found = visible.indexOf(hit.canvasId);
-  const index = found >= 0 ? found : 0;
-  const expectedCount = Math.max(visible.length, 1);
+  const ready = yield call(waitForCanvasVisible, windowId, hit);
+  if (!ready) {
+    log('canvas never became visible (or a newer hit was selected)', hit.canvasId);
+    return;
+  }
+  const { state, visible } = ready;
+  log('canvas visible after', Math.round(performance.now() - t0), 'ms', visible);
 
-  const item = yield call(waitForItem, viewer, index, expectedCount);
+  const pos = visible.indexOf(hit.canvasId);
+  const expectedCount = visible.length;
+  const rtl = isRightToLeft(state, windowId);
+  const spreadKey = `${visible.join('|')}|${rtl}`;
+
+  // Fast path: same spread and same item as our last zoom, nothing to load.
+  let item = getItemAtPosition(viewer, pos, expectedCount, rtl);
+  const prev = lastZoomed[windowId];
+  const fast = item && prev && prev.key === spreadKey && prev.item === item;
+
+  if (!fast) {
+    item = yield call(waitForItem, viewer, pos, expectedCount, rtl);
+  }
+  log(fast ? 'fast path' : 'waited', Math.round(performance.now() - t0), 'ms',
+    'pos', pos, 'of', expectedCount, 'rtl', rtl);
+
   if (!item) {
     log('no world item');
     return;
   }
 
-  // Mirador lays pages out in canvas units, and the hit xywh is also in
-  // canvas units, so only the page offset (non-zero for the 2nd page in
-  // book view) is needed.
+  // A newer hit was selected while we were waiting: drop this zoom.
+  if (lastSelected[windowId] !== hit.id) {
+    log('stale zoom dropped', hit.id);
+    return;
+  }
+
+  // Hit xywh is in canvas units, same as Mirador's OSD world, so only the
+  // page offset (non-zero for the right page in book view) is needed.
   const bounds = item.getBounds(true);
   const ox = bounds.x;
   const oy = bounds.y;
@@ -132,7 +221,8 @@ function* zoomToHit(windowId, hit) {
   rect.height = hit.h * (1 + 2 * PAD_Y);
   rect.degrees = 0;
 
-  log('page offset', ox, oy, 'target rect', rect);
+  log('page offset', ox, oy, 'hit', hit.x, hit.y, hit.w, hit.h,
+    'target', rect.x, rect.y, rect.width, rect.height);
 
   viewer.viewport.fitBoundsWithConstraints(rect, !ANIMATE);
   viewer.viewport.applyConstraints(true);
@@ -140,21 +230,28 @@ function* zoomToHit(windowId, hit) {
   if (MAX_ZOOM && viewer.viewport.getZoom() > MAX_ZOOM) {
     viewer.viewport.zoomTo(MAX_ZOOM, null, !ANIMATE);
   }
+
+  lastZoomed[windowId] = { key: spreadKey, item };
+  log('total', Math.round(performance.now() - t0), 'ms');
 }
 
 function* handleAction() {
   try {
     const state = yield select();
     for (const windowId of Object.keys(state.windows || {})) {
-      const hit = findSelectedHit(state, windowId);
+      const selectedId = getSelectedId(state, windowId);
 
-      if (!hit) {
+      if (!selectedId) {
         lastSelected[windowId] = null;
         continue;
       }
-      if (lastSelected[windowId] === hit.id) continue;
+      // Cheap early-out on the vast majority of actions.
+      if (lastSelected[windowId] === selectedId) continue;
 
-      lastSelected[windowId] = hit.id;
+      const hit = findHit(state, windowId, selectedId);
+      if (!hit) continue; // search data not there yet, retry on a later action
+
+      lastSelected[windowId] = selectedId;
       yield call(zoomToHit, windowId, hit);
     }
   } catch (e) {
