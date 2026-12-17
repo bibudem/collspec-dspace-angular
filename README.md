@@ -1,3 +1,51 @@
+# Collections spéciales (Bibliothèques de l'UdeM)
+
+Interface Web du site [Collections spéciales](https://collections-speciales.bib.umontreal.ca) des
+Bibliothèques de l'Université de Montréal, qui fait partie de la plateforme Calypso.
+
+## Contexte
+
+Ce dépôt est un fork de [DSpace Angular](https://github.com/DSpace/dspace-angular) (version 9.2),
+l'interface utilisateur de DSpace. Les Bibliothèques de l'UdeM l'adaptent depuis 2023 pour diffuser
+leurs collections spéciales : livres rares, archives, cartes, images, etc.
+
+Principales adaptations :
+
+- thème `collspec` (`src/themes/collspec`) : accueil, carrousel des pièces en vedette, pages de
+  communauté, de collection et d'item, textes en français et en anglais ;
+- visionneuse IIIF Mirador pour la consultation des images ;
+- configuration propre au site : `config/config.collspec.yml`.
+
+Le backend correspondant est le dépôt [collspec-DSpace](https://github.com/bibudem/collspec-DSpace).
+
+## Responsable
+
+Équipe DRIN, Bibliothèques de l'UdeM
+
+## Installation
+
+Prérequis : ceux de DSpace Angular 9.2 (voir la documentation de DSpace plus bas).
+
+```bash
+npm install
+npm run start:dev      # développement
+npm run build:prod     # compilation pour la production
+npm run serve:ssr      # lancement de la version compilée
+```
+
+Les réglages du site se font dans `config/config.collspec.yml`.
+
+## Licence
+
+Ce projet conserve la licence BSD 3-Clause de DSpace (voir [LICENSE](LICENSE)).
+Les modifications apportées par les Bibliothèques de l'UdeM sont publiées sous la même licence.
+Les bibliothèques tierces gardent leurs propres licences (voir [NOTICE](NOTICE) et
+[LICENSES_THIRD_PARTY](LICENSES_THIRD_PARTY)).
+
+---
+
+*Le texte qui suit est le README d'origine de DSpace Angular.*
+
 [![Build Status](https://github.com/DSpace/dspace-angular/workflows/Build/badge.svg?branch=main)](https://github.com/DSpace/dspace-angular/actions?query=workflow%3ABuild) [![Coverage Status](https://codecov.io/gh/DSpace/dspace-angular/branch/main/graph/badge.svg)](https://codecov.io/gh/DSpace/dspace-angular) [![Universal Angular](https://img.shields.io/badge/universal-angular2-brightgreen.svg?style=flat)](https://github.com/angular/universal)
 
 dspace-angular
