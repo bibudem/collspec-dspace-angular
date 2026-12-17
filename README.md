@@ -1,4 +1,4 @@
-# Calypso – Collections spéciales (Bibliothèques de l'UdeM)
+# Collections spéciales (Bibliothèques de l'UdeM)
 
 Interface Web du site [Collections spéciales](https://collections-speciales.bib.umontreal.ca) des
 Bibliothèques de l'Université de Montréal, qui fait partie de la plateforme Calypso.
