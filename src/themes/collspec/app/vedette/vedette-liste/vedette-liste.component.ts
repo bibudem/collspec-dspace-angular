@@ -60,12 +60,12 @@ export class VedetteListeComponent implements OnInit, OnDestroy {
   private focused = false;
   private touchStartX: number | null = null;
   private resizeFrame: number | null = null;
+  private resizeObserver: ResizeObserver | null = null;
 
   private readonly onResize = () => {
     if (this.resizeFrame !== null) return;
     this.resizeFrame = requestAnimationFrame(() => {
       this.resizeFrame = null;
-      this.measure();
       this.applyPosition(false);
     });
   };
@@ -130,11 +130,17 @@ export class VedetteListeComponent implements OnInit, OnDestroy {
   private initCarousel(): void {
     if (!this.isBrowser || !this.track) return;
 
-    this.measure();
     this.applyPosition(false);
 
     this.ngZone.runOutsideAngular(() => {
-      window.addEventListener('resize', this.onResize, { passive: true });
+      // Taille du carrousel lui-même, pas seulement de la fenêtre : au retour sur l'accueil,
+      // les images (en cache) arrivent avant que la page ait ses dimensions ; on remesure dès qu'elle les a
+      if (typeof ResizeObserver !== 'undefined') {
+        this.resizeObserver = new ResizeObserver(this.onResize);
+        this.resizeObserver.observe(this.track.nativeElement.parentElement ?? this.track.nativeElement);
+      } else {
+        window.addEventListener('resize', this.onResize, { passive: true });
+      }
       document.addEventListener('visibilitychange', this.onVisibilityChange);
     });
     this.updateAutoSlide();
@@ -154,6 +160,8 @@ export class VedetteListeComponent implements OnInit, OnDestroy {
   private applyPosition(animate: boolean): void {
     const list = this.track?.nativeElement;
     if (!list) return;
+    // Mesure à jour à chaque déplacement (lecture peu coûteuse) : une largeur prise trop tôt ne bloque plus le défilement
+    this.measure();
     list.style.transition = animate ? '' : 'none';
     list.style.transform = `translateX(${-this.currentIndex * this.step}px)`;
   }
@@ -296,6 +304,7 @@ export class VedetteListeComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.stopAutoSlide();
     if (this.isBrowser) {
+      this.resizeObserver?.disconnect();
       window.removeEventListener('resize', this.onResize);
       window.removeEventListener('online', this.onOnline);
       document.removeEventListener('visibilitychange', this.onVisibilityChange);
