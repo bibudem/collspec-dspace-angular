@@ -20,7 +20,7 @@ Le backend correspondant est le dépôt [collspec-DSpace](https://github.com/bib
 
 ## Responsable
 
-Natalia Jabinschi, Bibliothèques de l'UdeM
+Équipe DRIN, Bibliothèques de l'UdeM
 
 ## Installation
 
