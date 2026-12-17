@@ -1,7 +1,18 @@
 # Collections spéciales (Bibliothèques de l'UdeM)
 
 Interface Web du site [Collections spéciales](https://collections-speciales.bib.umontreal.ca) des
-Bibliothèques de l'Université de Montréal, qui fait partie de la plateforme Calypso.
+Bibliothèques de l'Université de Montréal.
+
+Les collections spéciales des bibliothèques de l'Université de Montréal regorgent de pièces uniques,
+anciennes ou rares, qui offrent de multiples possibilités pour la recherche, l'étude et l'enseignement.
+Parcourez les différents fonds et explorez ces riches collections à travers les numérisations
+disponibles sur cet espace numérique.
+
+Au sein du réseau des bibliothèques UdeM, la Bibliothèque des livres rares et collections spéciales
+conserve une grande partie de ces collections. Véritable laboratoire de recherche vivant, elle réunit
+manuscrits, livres, images et autres formes d'expression qui ouvrent de nouvelles perspectives.
+Sur place, son équipe vous accompagne dans vos recherches, dans la consultation et l'exploitation
+des documents.
 
 ## Contexte
 
