@@ -1,7 +1,7 @@
-# Collections spéciales (Bibliothèques de l'UdeM)
+# ION – Infrastructure d'objets numériques (Bibliothèques de l'UdeM)
 
-Interface Web du site [Collections spéciales](https://collections-speciales.bib.umontreal.ca) des
-Bibliothèques de l'Université de Montréal.
+Interface Web de l'ION (infrastructure d'objets numériques) des Bibliothèques de l'Université de
+Montréal, accessible à l'adresse https://collections-speciales.bib.umontreal.ca.
 
 Les collections spéciales des bibliothèques de l'Université de Montréal regorgent de pièces uniques,
 anciennes ou rares, qui offrent de multiples possibilités pour la recherche, l'étude et l'enseignement.
