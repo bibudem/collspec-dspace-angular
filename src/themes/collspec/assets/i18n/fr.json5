@@ -190,11 +190,13 @@
   "browse.startsWith.type_date": "Ou saisir une date (année-mois) puis cliquer sur « Valider »",
   "browse.startsWith.type_date.label": "Ou saisir une date (année-mois) puis cliquer sur le bouton « Valider »",
   "browse.startsWith.type_text": "Ou saisir les premières lettres puis cliquer sur le bouton « Valider »",
-  "browse.search-form.placeholder": "Rechercher dans les collection",
+  "browse.search-form.placeholder": "Rechercher dans les collections ...",
   "browse.metadata.title.breadcrumbs": "Parcourir par titre",
   "browse.metadata.subject.breadcrumbs": "Parcourir par sujet",
   "browse.metadata.author.breadcrumbs": "Parcourir par auteur",
   "browse.metadata.date.breadcrumbs": "Parcourir par date",
+  "browse.metadata.dateissued.breadcrumbs": "Parcourir par date de publication",
+  "browse.metadata.datecreated.breadcrumbs": "Parcourir par date de création",
   "browse.metadata.type.breadcrumbs": "Parcourir par type",
   "browse.metadata.contributor.breadcrumbs": "Parcourir par contributeur",
   "browse.metadata.publisher.breadcrumbs": "Parcourir par éditeur",
@@ -301,6 +303,8 @@
   
   "journal.page.uri": "Permalien",
   "journal.page.date": "Date de publication",
+  "journal.page.rights": "Droits",
+  "journal.page.rightsuri": "Licence",
   
   "relationships.JournalIssue.isJournalOfIssue.Journal": "Revues",
   

@@ -65,12 +65,12 @@
       [label]="'item.page.language'">
     </ds-generic-item-page-field>
 
-    <ds-generic-item-page-field
+    <ds-item-page-uri-field
       class="item-page-fields"
       [item]="object"
       [fields]="['dc.identifier.uri']"
       [label]="'journal.page.uri'">
-    </ds-generic-item-page-field>
+    </ds-item-page-uri-field>
 
     <ds-generic-item-page-field
       class="item-page-fields"
@@ -92,6 +92,20 @@
       [fields]="['dc.date.issued']"
       [label]="'journal.page.date'">
     </ds-generic-item-page-field>
+	
+	<ds-generic-item-page-field
+	  class="item-page-fields"
+	  [item]="object"
+	  [fields]="['dc.rights']"
+	  [label]="'journal.page.rights'">
+	</ds-generic-item-page-field>
+
+	<ds-item-page-uri-field
+	  class="item-page-fields"
+	  [item]="object"
+	  [fields]="['dc.rights.uri']"
+	  [label]="'journal.page.rightsuri'">
+	</ds-item-page-uri-field>
   </div>
 
   <!-- Right column: Volumes and Journal description -->
@@ -107,24 +121,16 @@
 	<ds-related-items
       [parentItem]="object"
       [relationType]="'isVolumeOfJournal'"
+	  [incrementBy]="1000"
       [label]="'item.page.journal-volumes' | translate">
     </ds-related-items>
 	
 	<ds-related-items
 	  [parentItem]="object"
 	  [relationType]="'isIssueOfJournal'"
+	  [incrementBy]="1000"
 	  [label]="'item.page.journal-issues' | translate">
 	</ds-related-items>
-	
-    <div class="mt-3">
-      <a
-        class="btn btn-outline-primary"
-        [routerLink]="[itemPageRoute + '/full']"
-        role="button"
-        tabindex="0">
-        {{"item.page.link.full" | translate}}
-      </a>
-    </div>
   </div>
 
   <!-- Related publication entities 
