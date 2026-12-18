@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  Component,
+  OnInit,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -15,6 +18,10 @@ import { MetadataFieldWrapperComponent } from '../../../../../../../app/shared/m
 import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { ThemedResultsBackButtonComponent } from '../../../../../../../app/shared/results-back-button/themed-results-back-button.component';
 import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
+import {
+  COLLSPEC_RESULTS_ROUTE,
+  resultsOnlyBackButton,
+} from '../../../../item-page/simple/item-types/results-back-button.util';
 import { ItemPageUriFieldComponent } from '../../../../../../../app/item-page/simple/field-components/specific-field/uri/item-page-uri-field.component';
 
 @listableObjectComponent('JournalVolume', ViewMode.StandalonePage, undefined, 'collspec')
@@ -40,5 +47,12 @@ import { ItemPageUriFieldComponent } from '../../../../../../../app/item-page/si
 /**
  * The component for displaying metadata and relations of an item of the type Journal Volume
  */
-export class JournalVolumeComponent extends ItemComponent {
+export class JournalVolumeComponent extends ItemComponent implements OnInit {
+  /** « Retour aux résultats » : pages de résultats seulement (voir results-back-button.util.ts) */
+  previousRoute = COLLSPEC_RESULTS_ROUTE;
+
+  ngOnInit(): void {
+    super.ngOnInit();
+    this.showBackButton$ = resultsOnlyBackButton(this.routeService, this.showBackButton$);
+  }
 }

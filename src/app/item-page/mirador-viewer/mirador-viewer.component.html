@@ -1,10 +1,12 @@
-<p class="full-text-op">{{'iiifviewer.fullscreen.notice' | translate}}</p>
-@if (!isViewerAvailable) {
-  <p id="viewer-message">{{viewerMessage}}</p>
-}
-<!-- iframe créée seulement quand l'URL existe (navigateur) : une URL vide fait planter le rendu serveur (NG0904) -->
-@if (isViewerAvailable) {
-  @if (iframeViewerUrl | async; as url) {
-    <iframe title="Mirador Viewer" allowtransparency="true" [src]="url" id="mirador-viewer"></iframe>
+@if (isIiifEnabled$ | async) {
+  <p class="full-text-op">{{'iiifviewer.fullscreen.notice' | translate}}</p>
+  @if (!isViewerAvailable) {
+    <p id="viewer-message">{{viewerMessage}}</p>
+  }
+  <!-- iframe créée seulement quand l'URL existe (navigateur) : une URL vide fait planter le rendu serveur (NG0904) -->
+  @if (isViewerAvailable) {
+    @if (iframeViewerUrl | async; as url) {
+      <iframe title="Mirador Viewer" allowtransparency="true" [src]="url" id="mirador-viewer"></iframe>
+    }
   }
 }

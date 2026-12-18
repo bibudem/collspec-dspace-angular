@@ -32,6 +32,7 @@ import {RouteService} from "../../../../../../../app/core/services/route.service
 import {ItemDataService} from "../../../../../../../app/core/data/item-data.service";
 import {NgbModal, NgbModule} from "@ng-bootstrap/ng-bootstrap";
 import {FullFileSectionComponent} from "../../../../../../../app/item-page/full/field-components/file-section/full-file-section.component";
+import { COLLSPEC_RESULTS_ROUTE, resultsOnlyBackButton } from '../results-back-button.util';
 
 /**
  * Component that represents an untyped Item page
@@ -71,6 +72,8 @@ import {FullFileSectionComponent} from "../../../../../../../app/item-page/full/
   ],
 })
 export class UntypedItemComponent extends BaseComponent implements OnInit, OnDestroy {
+  /** « Retour aux résultats » : pages de résultats seulement (voir results-back-button.util.ts) */
+  previousRoute = COLLSPEC_RESULTS_ROUTE;
   noticeOpen = false;
   metadata: any[] = [];
   itemRD: any;
@@ -93,6 +96,7 @@ export class UntypedItemComponent extends BaseComponent implements OnInit, OnDes
 
   ngOnInit() {
     super.ngOnInit();
+    this.showBackButton$ = resultsOnlyBackButton(this.routeService, this.showBackButton$);
 
     // Mise en page élargie de la visionneuse (voir _global-styles.scss)
     if (this.iiifEnabled) {
