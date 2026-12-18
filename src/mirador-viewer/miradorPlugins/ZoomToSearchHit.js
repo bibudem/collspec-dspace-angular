@@ -1,8 +1,6 @@
 import { call, delay, select, takeEvery } from 'redux-saga/effects';
-import * as OSDRefModule from 'mirador/dist/es/src/plugins/OSDReferences';
-
-// Mirador 3.x exposes this as a named or default export depending on the build.
-const OSDReferences = OSDRefModule.OSDReferences || OSDRefModule.default;
+// Mirador 3.4 n'expose qu'un export nommé (pas d'export par défaut)
+import { OSDReferences } from 'mirador/dist/es/src/plugins/OSDReferences';
 
 // ---- Tuning -------------------------------------------------------------
 const DEBUG = false;      // set to true to see logs and timings in the console

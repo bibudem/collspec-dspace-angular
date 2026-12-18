@@ -162,6 +162,7 @@
     "ngx-skeleton-loader": "^11.3.0",
     "ngx-ui-switch": "^16.1.0",
     "node-html-parser": "^7.1.0",
+    "notistack": "^3.0.2",
     "nouislider": "^15.7.1",
     "orejime": "^2.3.3",
     "pem": "1.14.8",
