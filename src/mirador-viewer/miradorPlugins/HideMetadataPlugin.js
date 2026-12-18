@@ -124,6 +124,12 @@ const COLLECTION_RULES = {
     hideLabels: ['description', 'identifient', 'Couverture', 'Autre(s) Titre(s)'],
   },
   
+  /* Sciences humaines et lettres -- Numéros de revue */
+  
+  '882c8674-8c32-4063-8784-92f7e359168b': {
+    hideLabels: ['description', 'identifient', 'Couverture', 'Autre(s) Titre(s)'],
+  },
+  
   /* Iconographie -- Estampes et illustrations anciennes -- Collection Bartin */
   
   'd17cb258-74a2-47a5-be4f-e99a951f69fe': {
